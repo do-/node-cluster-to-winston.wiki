@@ -1,0 +1,1 @@
+`cluster-to-winston` is an extension to [`winston`](https://www.npmjs.com/package/winston) for sharing single `Logger` instances among multiple worker processes in a [`cluster`](https://nodejs.org/docs/latest/api/cluster.html).
