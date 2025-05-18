@@ -43,3 +43,5 @@ In the sample code above, the `logger` looks created once, before branching and 
 # Notes
 
 IPC message bodies a plain (JSON) strings, so Symbols cannot be delivered from worker to primary process. This is the reason why the `MESSAGE` from `winston`'s [triple-beam](https://www.npmjs.com/package/triple-beam) had to be backed by a workaround magic string.
+
+Sure, when using [`cluster`](https://nodejs.org/docs/latest/api/cluster.html) IPC may be used for a lot of things aside logging, that poses some risk of data interference. The 'onWorkerProcessLogMessage' processes only objects with 'WorkerProcessLogMessage' field ignoring all other, so it can act as one of multiple simultaneous `message` handlers. 
