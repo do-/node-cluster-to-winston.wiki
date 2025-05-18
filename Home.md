@@ -18,3 +18,5 @@ const logger = winston.createLogger ({
   })
 ```
 # Description
+
+Calling `require ('cluster-to-winston')` augments the previously loaded [`Logger`](https://github.com/winstonjs/winston/blob/master/lib/winston/logger.js) class with a new method: `.enableCluster ()`.
