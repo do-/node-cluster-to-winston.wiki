@@ -1,1 +1,3 @@
-`cluster-to-winston` is an extension to [`winston`](https://www.npmjs.com/package/winston) for sharing single `Logger` instances among multiple worker processes in a [`cluster`](https://nodejs.org/docs/latest/api/cluster.html).
+`cluster-to-winston` is an extension to [`winston`](https://www.npmjs.com/package/winston) for sharing primary `Logger` instances among multiple worker processes in a [`cluster`](https://nodejs.org/docs/latest/api/cluster.html).
+
+It can be considered as complete rewrite of the [`winston-cluster`](https://www.npmjs.com/package/winston-cluster) module with another API.
