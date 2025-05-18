@@ -1,3 +1,16 @@
 `cluster-to-winston` is an extension to [`winston`](https://www.npmjs.com/package/winston) for sharing primary `Logger` instances among multiple worker processes in a [`cluster`](https://nodejs.org/docs/latest/api/cluster.html).
 
 It can be considered as complete rewrite of the [`winston-cluster`](https://www.npmjs.com/package/winston-cluster) module with another API.
+
+# Usage
+```js
+const winston = require ('winston')
+require ('cluster-to-winston') // no typo here
+
+const logger = winston.createLogger ({
+  transports:       //... for primary process: e. g. DailyRotateFile
+  format:           //... for both primary and workers
+})
+  .enableCluster ({ 
+  }) 
+```
