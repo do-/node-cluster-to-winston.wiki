@@ -20,10 +20,10 @@ const logger = winston.createLogger ({
 /* // application code:
 if (cluster.isPrimary) {
   cluster.fork ()
-  // using logger in the primary process
+  // using `logger` in the primary process
 }
 else {
-  // using the same logger in workers
+  // using apparently the same `logger` in workers
 }
 */
 ```
