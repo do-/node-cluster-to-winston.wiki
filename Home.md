@@ -16,7 +16,24 @@ const logger = winston.createLogger ({
   //  listenerName : 'onWorkerProcessLogMessage', // same, for a `Logger` property
   //  listen       : true,                        // set `false` to install listeners manually
   })
+
+/* // application code:
+if (cluster.isPrimary) {
+  cluster.fork ()
+  // using logger in the primary process
+}
+else {
+  // using the same logger in workers
+}
+*/
 ```
 # Description
 
-Calling `require ('cluster-to-winston')` augments the previously loaded [`Logger`](https://github.com/winstonjs/winston/blob/master/lib/winston/logger.js) class with a new method: `.enableCluster ()`.
+Calling `require ('cluster-to-winston')` augments the previously loaded [`Logger`](https://github.com/winstonjs/winston/blob/master/lib/winston/logger.js) class with a new method: `.enableCluster ()` that is supposed to be called right after the initialization and returns the `Logger` instance to support chaining.
+
+What `.enableCluster ()` does, depends on the context:
+* called in the primary process, it 
+  * wraps `this.format` to avoid reformatting `info` objects received from workers;
+  * defines `this.onWorkerProcessLogMessage ()` that routes messages containing the magic `WorkerProcessLogMessage` (name configurable) property to this logger as info objects;
+  * registers this method as a handler for `cluster`' s `'message'` event (unless prohibited by configuration for advanced use);
+* in a worker process, it forcibly replaces all `transports` with a single, that stores the final `MESSAGE` as the magic `WorkerProcessLogMessage` and publishes the info object as a `'message'` event.
