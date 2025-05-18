@@ -11,9 +11,10 @@ const logger = winston.createLogger ({
   transports:       //... for primary process: e. g. DailyRotateFile
   format:           //... for both primary and workers
 })
-  .enableCluster ({ // all setup is done here
+  .enableCluster ({ // all the necessary setup is done here
   //  key          : 'WorkerProcessLogMessage',   // change this in case of collision
   //  listenerName : 'onWorkerProcessLogMessage', // same, for a `Logger` property
   //  listen       : true,                        // set `false` to install listeners manually
   })
 ```
+# Description
