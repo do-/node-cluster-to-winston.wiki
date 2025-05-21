@@ -1,0 +1,1 @@
+[`WorkerTransport`](https://github.com/do-/node-cluster-to-winston/blob/main/lib/WorkerTransport.js)
