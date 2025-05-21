@@ -1,1 +1,3 @@
-[`PrimaryFormat`](https://github.com/do-/node-cluster-to-winston/blob/main/lib/PrimaryFormat.js) is a [custom format](https://github.com/winstonjs/winston/tree/master?tab=readme-ov-file#creating-custom-formats) used internally by `enableCluster` in the [primary process](https://nodejs.org/docs/latest/api/cluster.html#clusterisprimary).
+[`PrimaryFormat`](https://github.com/do-/node-cluster-to-winston/blob/main/lib/PrimaryFormat.js) is a [custom format](https://github.com/winstonjs/winston/tree/master?tab=readme-ov-file#creating-custom-formats) object used internally by `enableCluster` in the [primary process](https://nodejs.org/docs/latest/api/cluster.html#clusterisprimary).
+
+It's a wrapper around the original `logger.format` which `transform` method checks for the presence of the [`[key]`](https://github.com/do-/node-cluster-to-winston/wiki/ClusterWinstonOptions#key) property in the info object
