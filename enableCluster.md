@@ -17,4 +17,7 @@ const logger = winston.createLogger ({
 ```
 In a [worker process](https://nodejs.org/docs/latest/api/cluster.html#clusterisworker), it replaces all `transports` with a single newly created [WorkerTransport](https://github.com/do-/node-cluster-to-winston/wiki/WorkerTransport).
 
-In the [primary process](https://nodejs.org/docs/latest/api/cluster.html#clusterisprimary), it leaves transports intact, but wraps the existing `format` with a [`PrimaryFormat`](https://github.com/do-/node-cluster-to-winston/wiki/PrimaryFormat) instance.
+In the [primary process](https://nodejs.org/docs/latest/api/cluster.html#clusterisprimary), 
+* it leaves `transports` intact, but wraps the existing `format` with a [`PrimaryFormat`](https://github.com/do-/node-cluster-to-winston/wiki/PrimaryFormat) instance;
+* defines the `[listenerName]` property as the routing ['message'](https://nodejs.org/docs/latest/api/cluster.html#event-message_1) listener function;
+* unless `listen` is explicitly set to `false`, installs the message handler.
