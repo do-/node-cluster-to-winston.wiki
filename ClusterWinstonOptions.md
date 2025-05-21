@@ -1,2 +1,2 @@
-`ClusterWinstonOptions` is a helper object used internally by `enableCluster` for setting defaults and perform validation of options passed.
+(`ClusterWinstonOptions`)[https://github.com/do-/node-cluster-to-winston/blob/main/lib/ClusterWinstonOptions.js] is a helper object used internally by `enableCluster` for setting defaults and perform validation of options passed.
 
