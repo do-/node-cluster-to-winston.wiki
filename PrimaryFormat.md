@@ -1,0 +1,1 @@
+[`PrimaryFormat`](https://github.com/do-/node-cluster-to-winston/blob/main/lib/PrimaryFormat.js)
