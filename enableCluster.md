@@ -1,0 +1,2 @@
+[`enableCluster`](https://github.com/do-/node-cluster-to-winston/blob/main/index.js) is a function injected by `require ('cluster-to-winston')` into the 
+ [`winson`'s 'Logger'](https://github.com/winstonjs/winston/blob/master/lib/winston/logger.js) prototype
