@@ -1,5 +1,5 @@
 [`enableCluster`](https://github.com/do-/node-cluster-to-winston/blob/main/index.js) is a function injected by `require ('cluster-to-winston')` into the 
- [`winson`'s 'Logger'](https://github.com/winstonjs/winston/blob/master/lib/winston/logger.js) prototype so it's available as `logger.enableCluster ()` method.
+ [`winson`'s 'Logger'](https://github.com/winstonjs/winston/blob/master/lib/winston/logger.js) prototype so it's available as `logger.enableCluster ()` method:
 
 ```js
 const winston = require ('winston')
@@ -15,3 +15,6 @@ const logger = winston.createLogger ({
   //  listen       : true,                        // set `false` to install listeners manually
   })
 ```
+In a [worker process](https://nodejs.org/docs/latest/api/cluster.html#clusterisworker), it replaces all `transports` with a single newly created [WorkerTransport](https://github.com/do-/node-cluster-to-winston/wiki/WorkerTransport).
+
+In the [primary process](https://nodejs.org/docs/latest/api/cluster.html#clusterisprimary), it leaves transports intact, but wraps the existing `format` with a [`PrimaryFormat`](https://github.com/do-/node-cluster-to-winston/wiki/PrimaryFormat) instance.
