@@ -2,3 +2,6 @@
 
 |Name|Type|Default|Description|
 |-|-|-|-|
+|`key`|`string`|`'WorkerProcessLogMessage'`|...|
+|`listen`|`boolean`|`true`|...|
+|`listenerName`|`string`|`'onWorkerProcessLogMessage'`|...|
