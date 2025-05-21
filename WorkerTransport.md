@@ -1,4 +1,4 @@
-[`WorkerTransport`](https://github.com/do-/node-cluster-to-winston/blob/main/lib/WorkerTransport.js) is a [custom transport](https://github.com/winstonjs/winston-transport) used internally by `enableCluster`.
+[`WorkerTransport`](https://github.com/do-/node-cluster-to-winston/blob/main/lib/WorkerTransport.js) is a [custom transport](https://github.com/winstonjs/winston-transport) used internally by [`enableCluster`](https://github.com/do-/node-cluster-to-winston/wiki/enableCluster).
 
 In each [worker processes](https://nodejs.org/docs/latest/api/cluster.html#clusterisworker), `enableCluster` replaces all the transports configured with a new instance of `WorkerTransport`.
 
