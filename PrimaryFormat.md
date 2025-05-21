@@ -1,1 +1,1 @@
-[`PrimaryFormat`](https://github.com/do-/node-cluster-to-winston/blob/main/lib/PrimaryFormat.js)
+[`PrimaryFormat`](https://github.com/do-/node-cluster-to-winston/blob/main/lib/PrimaryFormat.js) is a [custom format](https://github.com/winstonjs/winston/tree/master?tab=readme-ov-file#creating-custom-formats) used internally by `enableCluster` in the [primary process](https://nodejs.org/docs/latest/api/cluster.html#clusterisprimary).
